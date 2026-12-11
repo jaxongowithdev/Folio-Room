@@ -6,7 +6,6 @@ import '../state/hall_controller.dart';
 import '../widgets/hall_theme.dart';
 import 'book_page.dart';
 import 'piece_page.dart';
-import 'search_view.dart';
 
 class HallView extends ConsumerWidget {
   const HallView({super.key});
@@ -15,43 +14,32 @@ class HallView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final data = ref.watch(hallProvider);
     final type = HallType.of(context);
-    final top = MediaQuery.paddingOf(context).top;
     if (data == null) return const SizedBox.expand();
 
     final programme = data.programme;
-    final tempo = data.tempo;
+    final queenright = data.pieces.where((piece) => piece.mark == PartMark.torn).length;
+    final underLid = data.tempo;
 
     return ListView(
-      padding: EdgeInsets.fromLTRB(22, top + 18, 22, 28),
+      padding: const EdgeInsets.fromLTRB(18, 8, 18, 28),
       children: [
         Row(
           children: [
-            Expanded(child: Text('Roll Card', style: type.display(34))),
-            IconButton(
-              visualDensity: VisualDensity.compact,
-              onPressed: () => ref.read(hallTabProvider.notifier).state = 2,
-              icon: Icon(Icons.star_border, color: type.ink, size: 26),
-            ),
-            IconButton(
-              visualDensity: VisualDensity.compact,
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const SearchView()),
-                );
-              },
-              icon: Icon(Icons.search, color: type.ink, size: 26),
-            ),
+            _StatCard(value: '${data.pieces.length}', label: 'Hives'),
+            const SizedBox(width: 8),
+            _StatCard(value: '$queenright', label: 'Queenright'),
+            const SizedBox(width: 8),
+            _StatCard(value: '${data.cuePieces.length}', label: 'On the walk'),
           ],
         ),
-        const SizedBox(height: 16),
-        Text('this week’s bath', style: type.italic(28)),
+        const SizedBox(height: 18),
+        Text('This week’s walk', style: type.display(26)),
         const SizedBox(height: 8),
         if (programme.isEmpty)
           Text(
             data.books.isEmpty
-                ? 'The tin is clear. Add a can before the next bath.'
-                : 'Nothing is queued this bath.',
+                ? 'The bench is clear. Add a yard before the next walk.'
+                : 'Nothing is queued for this walk.',
             style: type.body(16),
           )
         else
@@ -61,48 +49,40 @@ class HallView extends ConsumerWidget {
               caption: pieceCaption(piece, data.bookById(piece.bookId)),
               onTap: () => _openPiece(context, piece),
             ),
-        const SectionLabel('THE TINS'),
-        if (data.books.isEmpty) ...[
-          Text('No rolls in the tin yet.', style: type.body(16)),
-          const SizedBox(height: 4),
-          Text(
-            'Color. Black. Slide.',
-            style: type.body(16),
-          ),
-        ] else
-          for (final book in data.books)
-            _BookLine(
-              book: book,
-              count: data.piecesIn(book.id).length,
-              onTap: () => _openBook(context, book.id),
+        const SectionLabel('YARDS'),
+        if (data.books.isEmpty)
+          Text('No yards on the bench yet.', style: type.body(16))
+        else
+          SizedBox(
+            height: 118,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemCount: data.books.length,
+              separatorBuilder: (_, __) => const SizedBox(width: 10),
+              itemBuilder: (context, index) {
+                final book = data.books[index];
+                return _YardCard(
+                  book: book,
+                  count: data.piecesIn(book.id).length,
+                  onTap: () => _openBook(context, book.id),
+                );
+              },
             ),
-        ScriptLink('+ new tin', onTap: () => _newBook(context)),
-        CenterAction('log a roll >', onTap: () => _filePiece(context)),
-        const SectionLabel('IN THE TANK'),
-        if (tempo.isEmpty)
+          ),
+        ScriptLink('+ new yard', onTap: () => _newBook(context)),
+        CenterAction('log a hive >', onTap: () => _filePiece(context)),
+        const SectionLabel('UNDER THE LID'),
+        if (underLid.isEmpty)
           Text(
-            'Mark a roll Developed when the tank is done — sleeve it before Saturday.',
-            style: type.italic(18),
+            'Mark a hive Queenright when you see the queen, or Supered when the box needs room.',
+            style: type.body(16),
           )
         else
-          for (final piece in tempo)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: InkWell(
-                onTap: () => _openPiece(context, piece),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(piece.title, style: type.display(22)),
-                    Text(
-                      piece.note.isEmpty
-                          ? piece.mark.label
-                          : '${piece.mark.label} — ${piece.note}',
-                      style: type.italic(18),
-                    ),
-                  ],
-                ),
-              ),
+          for (final piece in underLid)
+            PieceTile(
+              piece: piece,
+              caption: piece.note.isEmpty ? piece.mark.label : piece.note,
+              onTap: () => _openPiece(context, piece),
             ),
       ],
     );
@@ -125,8 +105,37 @@ class HallView extends ConsumerWidget {
   }
 }
 
-class _BookLine extends StatelessWidget {
-  const _BookLine({required this.book, required this.count, required this.onTap});
+class _StatCard extends StatelessWidget {
+  const _StatCard({required this.value, required this.label});
+
+  final String value;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final type = HallType.of(context);
+    return Expanded(
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
+        decoration: BoxDecoration(
+          color: type.card,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: type.line),
+        ),
+        child: Column(
+          children: [
+            Text(value, style: type.display(26)),
+            const SizedBox(height: 2),
+            Text(label, textAlign: TextAlign.center, style: type.body(11, color: type.muted, weight: FontWeight.w700)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _YardCard extends StatelessWidget {
+  const _YardCard({required this.book, required this.count, required this.onTap});
 
   final PracticeBook book;
   final int count;
@@ -135,17 +144,29 @@ class _BookLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final type = HallType.of(context);
-    final pieces = count == 1 ? '1 roll' : '$count rolls';
-    return InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(book.title, style: type.display(22)),
-            Text('${book.kind.label} · $pieces', style: type.body(14, color: type.muted)),
-          ],
+    final hives = count == 1 ? '1 hive' : '$count hives';
+    return Material(
+      color: type.card,
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: onTap,
+        child: Container(
+          width: 168,
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: type.line),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(book.kind.label.toUpperCase(), style: type.kicker()),
+              const Spacer(),
+              Text(book.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: type.display(18)),
+              Text(hives, style: type.body(13, color: type.muted)),
+            ],
+          ),
         ),
       ),
     );

@@ -7,57 +7,58 @@ import 'package:user_screen/user_screen.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('welcome opens the shelf, cupboards, and door', (tester) async {
+  testWidgets('welcome opens the yard, the boxes, and the bench', (tester) async {
     SharedPreferences.setMockInitialValues({});
     await tester.pumpWidget(const ProviderScope(child: UserScreen()));
     await tester.pumpAndSettle();
 
-    expect(find.text('Roll Card'), findsOneWidget);
-    expect(find.text('Load a roll'), findsOneWidget);
-    expect(find.text('SKIP'), findsOneWidget);
+    expect(find.text('Linden Yard'), findsOneWidget);
+    expect(find.text('Start the walk'), findsOneWidget);
+    expect(find.text('Later'), findsOneWidget);
 
-    await tester.tap(find.text('Load a roll'));
+    await tester.tap(find.text('Start the walk'));
     await tester.pumpAndSettle();
 
-    expect(find.text('this week’s bath'), findsOneWidget);
-    expect(find.text('THE TINS'), findsOneWidget);
-    expect(find.text('No rolls in the tin yet.'), findsOneWidget);
-    expect(find.text('log a roll >'), findsOneWidget);
-    expect(find.text('IN THE TANK'), findsOneWidget);
-    expect(find.textContaining('Saturday'), findsOneWidget);
+    expect(find.text('This week’s walk'), findsOneWidget);
+    expect(find.text('YARDS'), findsOneWidget);
+    expect(find.text('No yards on the bench yet.'), findsOneWidget);
+    expect(find.text('log a hive >'), findsOneWidget);
+    expect(find.text('UNDER THE LID'), findsOneWidget);
+    expect(find.textContaining('Queenright'), findsWidgets);
 
-    await tester.tap(find.text('TIN'));
+    await tester.tap(find.text('BOXES'));
     await tester.pumpAndSettle();
-    expect(find.text('No tins yet'), findsOneWidget);
+    expect(find.text('No yards yet'), findsOneWidget);
     expect(
-      find.text('Start a color tin, a black tin, or a slide tin.'),
+      find.text('Start a Langstroth yard, a top-bar yard, or a Warre yard.'),
       findsOneWidget,
     );
 
-    await tester.tap(find.text('PIN'));
+    await tester.tap(find.text('WATCH'));
     await tester.pumpAndSettle();
-    expect(find.text('Nothing starred'), findsOneWidget);
+    expect(find.text('Nothing on watch'), findsOneWidget);
 
-    await tester.tap(find.text('BATH'));
+    await tester.tap(find.text('WALK'));
     await tester.pumpAndSettle();
-    expect(find.text('The bath is clear'), findsOneWidget);
+    expect(find.text('The walk is clear'), findsOneWidget);
 
-    await tester.tap(find.text('DARK'));
+    await tester.tap(find.text('BENCH'));
     await tester.pumpAndSettle();
-    expect(find.text('Day paper'), findsOneWidget);
-    expect(find.text('Night lamp'), findsOneWidget);
+    expect(find.text('Straw paper'), findsOneWidget);
+    expect(find.text('Dusk'), findsOneWidget);
     expect(find.text('Match the phone'), findsOneWidget);
-    expect(find.text('Export rolls'), findsOneWidget);
-    expect(find.text('Restore rolls'), findsOneWidget);
+    expect(find.text('Export yard'), findsOneWidget);
+    expect(find.text('Restore yard'), findsOneWidget);
+    expect(find.text('Privacy policy'), findsOneWidget);
     await tester.scrollUntilVisible(
-      find.text('Version 1.0.0  ·  Offline darkroom log'),
+      find.text('No account. No tracking. Local only.'),
       120,
     );
-    expect(find.text('Version 1.0.0  ·  Offline darkroom log'), findsOneWidget);
+    expect(find.text('Version 1.0.0  ·  Offline apiary log'), findsOneWidget);
     expect(find.text('No account. No tracking. Local only.'), findsOneWidget);
   });
 
-  testWidgets('a cupboard can hold a jar on the week', (tester) async {
+  testWidgets('a yard can hold a hive on the walk', (tester) async {
     tester.view.physicalSize = const Size(430, 2600);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -65,24 +66,24 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     await tester.pumpWidget(const ProviderScope(child: UserScreen()));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('SKIP'));
+    await tester.tap(find.text('Later'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('+ new tin'));
+    await tester.tap(find.text('+ new yard'));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField).first, 'Portra');
-    await tester.tap(find.text('save this tin >'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Portra'), findsWidgets);
-
-    await tester.tap(find.text('log a roll >'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField).first, 'Portra 400');
-    await tester.tap(find.text('save this roll >'));
+    await tester.enterText(find.byType(TextField).first, 'Orchard');
+    await tester.tap(find.text('save this yard >'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Portra 400'), findsOneWidget);
-    expect(find.text('No rolls in the tin yet.'), findsNothing);
+    expect(find.text('Orchard'), findsWidgets);
+
+    await tester.tap(find.text('log a hive >'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, 'Orchard 4');
+    await tester.tap(find.text('save this hive >'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Orchard 4'), findsOneWidget);
+    expect(find.text('No yards on the bench yet.'), findsNothing);
   });
 }

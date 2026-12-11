@@ -14,7 +14,6 @@ class BooksView extends ConsumerWidget {
     final data = ref.watch(hallProvider);
     final filter = ref.watch(bookFilterProvider);
     final type = HallType.of(context);
-    final top = MediaQuery.paddingOf(context).top;
     final books = (data?.books ?? const <PracticeBook>[])
         .where((book) => filter == null || book.kind == filter)
         .toList();
@@ -22,16 +21,16 @@ class BooksView extends ConsumerWidget {
     return Column(
       children: [
         Padding(
-          padding: EdgeInsets.fromLTRB(22, top + 18, 8, 0),
+          padding: const EdgeInsets.fromLTRB(22, 8, 8, 0),
           child: Row(
             children: [
-              Expanded(child: Text('Tins', style: type.display(34))),
+              Expanded(child: Text('Yards', style: type.display(32))),
               PopupMenuButton<BookKind?>(
                 icon: Icon(Icons.more_horiz, color: type.ink),
                 color: type.paper,
                 onSelected: (kind) => ref.read(bookFilterProvider.notifier).state = kind,
                 itemBuilder: (context) => [
-                  _filterItem(context, null, 'All tins', filter),
+                  _filterItem(context, null, 'All yards', filter),
                   for (final kind in BookKind.values)
                     _filterItem(context, kind, kind.label, filter),
                 ],
@@ -43,11 +42,11 @@ class BooksView extends ConsumerWidget {
           child: books.isEmpty
               ? EmptyStand(
                   title: data == null || data.books.isEmpty
-                      ? 'No tins yet'
-                      : 'Nothing in this tin',
+                      ? 'No yards yet'
+                      : 'Nothing in this style',
                   message: data == null || data.books.isEmpty
-                      ? 'Start a color tin, a black tin, or a slide tin.'
-                      : 'The other tins may still be holding rolls.',
+                      ? 'Start a Langstroth yard, a top-bar yard, or a Warre yard.'
+                      : 'The other hive styles may still be on the bench.',
                 )
               : ListView(
                   padding: const EdgeInsets.fromLTRB(22, 12, 22, 24),
@@ -95,7 +94,7 @@ class _StagedBook extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final type = HallType.of(context);
-    final pieces = count == 1 ? '1 roll in the tin' : '$count rolls in the tin';
+    final pieces = count == 1 ? '1 hive in the yard' : '$count hives in the yard';
     return InkWell(
       onTap: onTap,
       child: Padding(
@@ -120,7 +119,7 @@ class BooksFab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FloatingActionButton(
-      backgroundColor: HallPalette.wine,
+      backgroundColor: HallPalette.leaf,
       foregroundColor: Colors.white,
       elevation: 0,
       highlightElevation: 0,

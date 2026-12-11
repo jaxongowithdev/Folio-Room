@@ -1,11 +1,11 @@
 {
-    "name": "Roll Card",
-    "short_name": "Roll Card",
+    "name": "Linden Yard",
+    "short_name": "Linden Yard",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#F4E8E4",
-    "theme_color": "#2A1216",
-    "description": "A private offline darkroom log.",
+    "background_color": "#F3EBD6",
+    "theme_color": "#2F6B45",
+    "description": "A private offline apiary walk log.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

@@ -15,7 +15,7 @@ import 'package:user_screen/user_screen.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('capture parcel slip frames', (tester) async {
+  testWidgets('capture linden yard frames', (tester) async {
     await tester.runAsync(() async {
       final fontDir = '/Users/user/flutter/bin/cache/artifacts/material_fonts';
       final loader = FontLoader('Roboto');
@@ -45,29 +45,35 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    final dir = Directory('/tmp/parcel_frames');
-    if (dir.existsSync()) dir.deleteSync(recursive: true);
-    dir.createSync(recursive: true);
+    final frames = Directory('/tmp/linden_frames');
+    if (frames.existsSync()) frames.deleteSync(recursive: true);
+    frames.createSync(recursive: true);
+    final shots = Directory('/Users/user/Desktop/cloned_app/srcs');
+    shots.createSync(recursive: true);
     var n = 0;
 
-    Future<void> frame() async {
+    Future<void> frame({String? shot}) async {
       await tester.runAsync(() async {
         final boundary = tester.renderObject<RenderRepaintBoundary>(
           find.byType(RepaintBoundary).first,
         );
         final image = await boundary.toImage(pixelRatio: 3);
         final data = await image.toByteData(format: ui.ImageByteFormat.png);
-        final file = File('${dir.path}/frame_${n.toString().padLeft(3, '0')}.png');
-        await file.writeAsBytes(data!.buffer.asUint8List());
+        final bytes = data!.buffer.asUint8List();
+        final file = File('${frames.path}/frame_${n.toString().padLeft(3, '0')}.png');
+        await file.writeAsBytes(bytes);
+        if (shot != null) {
+          await File('${shots.path}/$shot').writeAsBytes(bytes);
+        }
         n++;
       });
     }
 
-    for (var i = 0; i < 8; i++) {
-      await frame();
+    for (var i = 0; i < 6; i++) {
+      await frame(shot: i == 3 ? '01-welcome.png' : null);
     }
 
-    await tester.tap(find.text('Load a roll'));
+    await tester.tap(find.text('Start the walk'));
     await tester.pumpAndSettle();
 
     final notes = ProviderScope.containerOf(
@@ -75,63 +81,63 @@ void main() {
     ).read(hallProvider.notifier);
     notes.addBook(const PracticeBook(
       id: '1',
-      title: 'Color tin',
+      title: 'Orchard',
       kind: BookKind.studio,
-      note: 'Portra',
+      note: 'South fence',
     ));
     notes.addBook(const PracticeBook(
       id: '2',
-      title: 'Black tin',
+      title: 'Meadow',
       kind: BookKind.recital,
-      note: 'Saturday',
+      note: 'Clover',
     ));
     notes.addPiece(const ScorePiece(
       id: 'a',
       bookId: '1',
-      title: 'Portra 400',
-      composer: 'Kodak',
-      movement: '36 exp',
+      title: 'Orchard 4',
+      composer: 'Carniolan',
+      movement: '10 frames',
       onProgramme: true,
       starred: true,
-      inCue: true,
-    ));
-    notes.addPiece(const ScorePiece(
-      id: 'b',
-      bookId: '2',
-      title: 'HP5 Plus',
-      composer: 'Ilford',
-      movement: '120',
-      onProgramme: true,
       inCue: true,
       mark: PartMark.torn,
     ));
     notes.addPiece(const ScorePiece(
-      id: 'c',
+      id: 'b',
       bookId: '2',
-      title: 'Tri-X',
-      composer: 'Kodak',
-      movement: '36 exp',
-      starred: true,
+      title: 'Meadow 2',
+      composer: 'Italian',
+      movement: '8 frames',
+      onProgramme: true,
+      inCue: true,
       mark: PartMark.restock,
+    ));
+    notes.addPiece(const ScorePiece(
+      id: 'c',
+      bookId: '1',
+      title: 'Orchard 1',
+      composer: 'Carniolan',
+      movement: '10 frames',
+      starred: true,
     ));
     await tester.pumpAndSettle();
 
     for (var i = 0; i < 8; i++) {
-      await frame();
+      await frame(shot: i == 4 ? '02-yard.png' : null);
     }
-    await tester.tap(find.text('TIN'));
+    await tester.tap(find.text('BOXES'));
     await tester.pumpAndSettle();
     for (var i = 0; i < 6; i++) {
-      await frame();
+      await frame(shot: i == 2 ? '03-yards.png' : null);
     }
-    await tester.tap(find.text('BATH'));
+    await tester.tap(find.text('WALK'));
     await tester.pumpAndSettle();
     for (var i = 0; i < 6; i++) {
-      await frame();
+      await frame(shot: i == 2 ? '04-walk.png' : null);
     }
-    await tester.tap(find.text('DARK'));
+    await tester.tap(find.text('WATCH'));
     await tester.pumpAndSettle();
-    for (var i = 0; i < 8; i++) {
+    for (var i = 0; i < 6; i++) {
       await frame();
     }
   });

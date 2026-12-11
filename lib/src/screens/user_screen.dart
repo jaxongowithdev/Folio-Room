@@ -35,19 +35,19 @@ class UserScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final data = ref.watch(hallProvider);
     final mode = switch (data?.light ?? 'phone') {
-      'ivory' => ThemeMode.light,
-      'concert' => ThemeMode.dark,
+      'straw' => ThemeMode.light,
+      'dusk' => ThemeMode.dark,
       _ => ThemeMode.system,
     };
 
     return MaterialApp(
-      title: 'Roll Card',
+      title: 'Linden Yard',
       debugShowCheckedModeBanner: false,
       theme: _theme(const HallType(false)),
       darkTheme: _theme(const HallType(true)),
       themeMode: mode,
       home: data == null
-          ? const ColoredBox(color: HallPalette.ivory)
+          ? const ColoredBox(color: HallPalette.straw)
           : AnimatedSwitcher(
               duration: const Duration(milliseconds: 360),
               child: data.overtureSeen

@@ -39,7 +39,7 @@ class _BookEditorState extends ConsumerState<BookEditor> {
   void _save() {
     final title = _title.text.trim();
     if (title.isEmpty) {
-      setState(() => _error = 'Name the tin.');
+      setState(() => _error = 'Name the yard.');
       return;
     }
     final existing = widget.book;
@@ -76,19 +76,19 @@ class _BookEditorState extends ConsumerState<BookEditor> {
                 icon: Icon(Icons.arrow_back, color: type.ink),
               ),
             ),
-            Text(editing ? 'Revise the tin' : 'A new tin', style: type.display(34)),
+            Text(editing ? 'Revise the yard' : 'A new yard', style: type.display(34)),
             const SizedBox(height: 8),
             Text(
               editing
-                  ? 'The rolls stay in this tin.'
-                  : 'Color, black, or slide.',
+                  ? 'The hives stay in this yard.'
+                  : 'Langstroth, top-bar, or Warre.',
               style: type.body(16, color: type.muted),
             ),
-            const SectionLabel('TITLE'),
-            HallField(controller: _title, hint: 'Name the tin'),
+            const SectionLabel('YARD'),
+            HallField(controller: _title, hint: 'Name the yard'),
             if (_error != null)
               Text(_error!, style: type.body(14, color: type.wine)),
-            const SectionLabel('WHICH TIN'),
+            const SectionLabel('HIVE STYLE'),
             for (final kind in BookKind.values)
               ChoiceRow(
                 label: kind.label,
@@ -98,12 +98,12 @@ class _BookEditorState extends ConsumerState<BookEditor> {
             const SectionLabel('A NOTE'),
             HallField(
               controller: _note,
-              hint: 'Which camera, which bath',
+              hint: 'Where the yard sits, and how you reach it',
               minLines: 2,
               maxLines: 4,
             ),
             const SizedBox(height: 12),
-            CenterAction(editing ? 'save the tin >' : 'save this tin >', onTap: _save),
+            CenterAction(editing ? 'save the yard >' : 'save this yard >', onTap: _save),
           ],
         ),
       ),
@@ -123,7 +123,7 @@ class BookDetail extends ConsumerWidget {
     final book = data?.bookById(bookId);
     if (data == null || book == null) {
       return StaffScaffold(
-        body: Center(child: Text('This tin has left the darkroom.', style: type.body(16))),
+        body: Center(child: Text('This yard has left the bench.', style: type.body(16))),
       );
     }
     final pieces = data.piecesIn(book.id);
@@ -146,9 +146,9 @@ class BookDetail extends ConsumerWidget {
               const SizedBox(height: 8),
               Text(book.note, style: type.italic(20, color: type.muted)),
             ],
-            const SectionLabel('THE ROLLS'),
+            const SectionLabel('THE HIVES'),
             if (pieces.isEmpty)
-              Text('No rolls in this tin.', style: type.body(16))
+              Text('No hives in this yard.', style: type.body(16))
             else
               for (final piece in pieces)
                 PieceTile(
@@ -162,7 +162,7 @@ class BookDetail extends ConsumerWidget {
                   },
                 ),
             CenterAction(
-              'log a roll >',
+              'log a hive >',
               onTap: () {
                 Navigator.push(
                   context,
@@ -171,7 +171,7 @@ class BookDetail extends ConsumerWidget {
               },
             ),
             CenterAction(
-              'revise the tin >',
+              'revise the yard >',
               onTap: () {
                 Navigator.push(
                   context,
@@ -184,8 +184,8 @@ class BookDetail extends ConsumerWidget {
                 onPressed: () async {
                   final ok = await confirmHall(
                     context,
-                    title: 'Remove the tin',
-                    message: '“${book.title}” leaves, and the rolls in it leave too.',
+                    title: 'Remove the yard',
+                    message: '“${book.title}” leaves, and the hives in it leave too.',
                     confirm: 'Remove',
                   );
                   if (!ok || !context.mounted) return;
@@ -193,7 +193,7 @@ class BookDetail extends ConsumerWidget {
                   Navigator.pop(context);
                 },
                 child: Text(
-                  'remove this tin',
+                  'remove this yard',
                   style: type.body(15, color: type.muted),
                 ),
               ),

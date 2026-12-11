@@ -7,6 +7,7 @@ import 'books_view.dart';
 import 'cue_view.dart';
 import 'foyer_view.dart';
 import 'hall_view.dart';
+import 'search_view.dart';
 import 'star_view.dart';
 
 class HallShell extends ConsumerWidget {
@@ -17,18 +18,35 @@ class HallShell extends ConsumerWidget {
     final index = ref.watch(hallTabProvider);
     return StaffScaffold(
       floating: index == 1 ? const BooksFab() : null,
-      bottom: PianoBar(
-        index: index,
-        onSelect: (next) => ref.read(hallTabProvider.notifier).state = next,
-      ),
-      body: IndexedStack(
-        index: index,
-        children: const [
-          HallView(),
-          BooksView(),
-          StarView(),
-          CueView(),
-          FoyerView(),
+      body: Column(
+        children: [
+          BenchHeader(
+            index: index,
+            onSelect: (next) => ref.read(hallTabProvider.notifier).state = next,
+            onSearch: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const SearchView()),
+              );
+            },
+            onBench: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const FoyerView()),
+              );
+            },
+          ),
+          Expanded(
+            child: IndexedStack(
+              index: index,
+              children: const [
+                HallView(),
+                BooksView(),
+                StarView(),
+                CueView(),
+              ],
+            ),
+          ),
         ],
       ),
     );

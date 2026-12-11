@@ -13,27 +13,26 @@ class StarView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final data = ref.watch(hallProvider);
     final type = HallType.of(context);
-    final top = MediaQuery.paddingOf(context).top;
     final starred = data?.starred ?? const <ScorePiece>[];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: EdgeInsets.fromLTRB(22, top + 18, 22, 0),
-          child: Text('Hold', style: type.display(34)),
+          padding: const EdgeInsets.fromLTRB(22, 8, 22, 0),
+          child: Text('On watch', style: type.display(32)),
         ),
         Expanded(
           child: starred.isEmpty
               ? const EmptyStand(
-                  title: 'Nothing starred',
-                  message: 'Star a roll you want to develop next.',
+                  title: 'Nothing on watch',
+                  message: 'Flag a hive that needs a closer look before the next walk.',
                 )
               : ListView(
                   padding: const EdgeInsets.fromLTRB(22, 12, 22, 24),
                   children: [
-                    Text('develop next', style: type.italic(26)),
-                    const SizedBox(height: 8),
+                    Text('Look again before the lid comes off.', style: type.body(16)),
+                    const SizedBox(height: 10),
                     for (final piece in starred)
                       PieceTile(
                         piece: piece,

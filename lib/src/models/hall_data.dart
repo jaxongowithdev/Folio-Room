@@ -4,9 +4,9 @@ enum BookKind {
   fakebook;
 
   String get label => switch (this) {
-        BookKind.studio => 'Color',
-        BookKind.recital => 'Black',
-        BookKind.fakebook => 'Slide',
+        BookKind.studio => 'Langstroth',
+        BookKind.recital => 'Top-bar',
+        BookKind.fakebook => 'Warre',
       };
 
   static BookKind parse(String? raw) {
@@ -23,9 +23,9 @@ enum PartMark {
   restock;
 
   String get label => switch (this) {
-        PartMark.sound => 'Exposed',
-        PartMark.torn => 'Developed',
-        PartMark.restock => 'Sleeved',
+        PartMark.sound => 'Open',
+        PartMark.torn => 'Queenright',
+        PartMark.restock => 'Supered',
       };
 
   static PartMark parse(String? raw) {
@@ -171,7 +171,7 @@ class HallData {
   final List<PracticeBook> books;
   final List<ScorePiece> pieces;
 
-  /// `ivory`, `concert`, or `phone`.
+  /// `straw`, `dusk`, or `phone`.
   final String light;
   final bool overtureSeen;
 
@@ -222,7 +222,7 @@ class HallData {
   }
 
   Map<String, dynamic> toJson() => {
-        'app': 'Roll Card',
+        'app': 'Linden Yard',
         'version': 1,
         'light': light,
         'overtureSeen': overtureSeen,
@@ -231,7 +231,7 @@ class HallData {
       };
 
   Map<String, dynamic> toCatalog() => {
-        'app': 'Roll Card',
+        'app': 'Linden Yard',
         'version': 1,
         'light': light,
         'books': books.map((book) => book.toJson()).toList(),
@@ -239,8 +239,8 @@ class HallData {
       };
 
   factory HallData.fromJson(Map<String, dynamic> json) {
-    if (json['app'] != 'Roll Card') {
-      throw const FormatException('Not a Roll Card log');
+    if (json['app'] != 'Linden Yard') {
+      throw const FormatException('Not a Linden Yard log');
     }
     final books = (json['books'] as List<dynamic>? ?? [])
         .map((item) => PracticeBook.fromJson(item as Map<String, dynamic>))
@@ -252,7 +252,7 @@ class HallData {
     return HallData(
       books: books,
       pieces: pieces,
-      light: light == 'ivory' || light == 'concert' || light == 'phone'
+      light: light == 'straw' || light == 'dusk' || light == 'phone'
           ? light
           : 'phone',
       overtureSeen: json['overtureSeen'] as bool? ?? true,

@@ -13,21 +13,20 @@ class CueView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final data = ref.watch(hallProvider);
     final type = HallType.of(context);
-    final top = MediaQuery.paddingOf(context).top;
     final cue = data?.cuePieces ?? const <ScorePiece>[];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: EdgeInsets.fromLTRB(22, top + 18, 22, 0),
-          child: Text('Bath', style: type.display(34)),
+          padding: const EdgeInsets.fromLTRB(22, 8, 22, 0),
+          child: Text('Walk order', style: type.display(32)),
         ),
         Expanded(
           child: cue.isEmpty
               ? const EmptyStand(
-                  title: 'The bath is clear',
-                  message: 'Put a roll in the bath so it is ready for the tank.',
+                  title: 'The walk is clear',
+                  message: 'Add a hive to the walk so the lids come off in order.',
                 )
               : ReorderableListView.builder(
                   padding: const EdgeInsets.fromLTRB(22, 12, 8, 24),
@@ -40,14 +39,14 @@ class CueView extends ConsumerWidget {
                   },
                   header: Padding(
                     padding: const EdgeInsets.only(bottom: 8, right: 14),
-                    child: Text('before the bath', style: type.italic(26)),
+                    child: Text('Drag a hive to change the order.', style: type.body(16)),
                   ),
                   itemBuilder: (context, index) {
                     final piece = cue[index];
                     return PieceTile(
                       key: ValueKey(piece.id),
                       piece: piece,
-                      leading: roman(index + 1),
+                      leading: '${index + 1}',
                       caption: pieceCaption(piece, data?.bookById(piece.bookId)),
                       onTap: () {
                         Navigator.push(

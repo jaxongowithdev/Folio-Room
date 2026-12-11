@@ -1,5 +1,5 @@
 name: DoseTrack_example
-description: "Roll Card — a private offline darkroom log."
+description: "Linden Yard — a private offline apiary inspection log."
 publish_to: 'none'
 version: 1.0.0+1
 environment:
