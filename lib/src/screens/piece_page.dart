@@ -56,11 +56,11 @@ class _PieceEditorState extends ConsumerState<PieceEditor> {
     final title = _title.text.trim();
     final bookId = _bookId;
     if (title.isEmpty) {
-      setState(() => _error = 'Name the hive.');
+      setState(() => _error = 'Name the signature.');
       return;
     }
     if (bookId == null) {
-      setState(() => _error = 'Add a yard before logging a hive.');
+      setState(() => _error = 'Add a job before logging a signature.');
       return;
     }
     final existing = widget.piece;
@@ -104,17 +104,17 @@ class _PieceEditorState extends ConsumerState<PieceEditor> {
                 icon: Icon(Icons.arrow_back, color: type.ink),
               ),
             ),
-            Text(editing ? 'The hive' : 'Log a hive', style: type.display(34)),
-            const SectionLabel('HIVE'),
-            HallField(controller: _title, hint: 'Name the hive'),
-            const SectionLabel('QUEEN LINE'),
-            HallField(controller: _composer, hint: 'Queen line or mark'),
-            const SectionLabel('FRAMES'),
-            HallField(controller: _movement, hint: 'Frame count or box size'),
-            const SectionLabel('WHICH YARD'),
+            Text(editing ? 'The signature' : 'Log a signature', style: type.display(40)),
+            const SectionLabel('SIGNATURE'),
+            HallField(controller: _title, hint: 'Name the signature'),
+            const SectionLabel('PAPER'),
+            HallField(controller: _composer, hint: 'Paper or cloth'),
+            const SectionLabel('FORMAT'),
+            HallField(controller: _movement, hint: 'Octavo, quarto, or page count'),
+            const SectionLabel('WHICH JOB'),
             if (books.isEmpty)
               ScriptLink(
-                '+ new yard',
+                '+ new job',
                 onTap: () async {
                   await Navigator.push(
                     context,
@@ -136,17 +136,17 @@ class _PieceEditorState extends ConsumerState<PieceEditor> {
                 ),
             const SectionLabel('THIS WEEK'),
             ChoiceRow(
-              label: 'On this week’s walk',
+              label: 'On this week’s bench',
               selected: _programme,
               onTap: () => setState(() => _programme = !_programme),
             ),
             ChoiceRow(
-              label: 'On watch',
+              label: 'Finish next',
               selected: _starred,
               onTap: () => setState(() => _starred = !_starred),
             ),
             ChoiceRow(
-              label: 'On the walk',
+              label: 'On the frame',
               selected: _cue,
               onTap: () => setState(() => _cue = !_cue),
             ),
@@ -160,14 +160,14 @@ class _PieceEditorState extends ConsumerState<PieceEditor> {
             Padding(
               padding: const EdgeInsets.only(top: 6, bottom: 8),
               child: Text(
-                'Open is still unchecked. Queenright means you saw the queen. Supered means the box needs room.',
+                'Folded is still unsewn. Sewn means the thread is through. Cased means the boards are on.',
                 style: type.italic(18),
               ),
             ),
             const SectionLabel('A NOTE'),
             HallField(
               controller: _note,
-              hint: 'What you saw under the lid',
+              hint: 'What this gathering still needs',
               minLines: 2,
               maxLines: 4,
             ),
@@ -175,15 +175,15 @@ class _PieceEditorState extends ConsumerState<PieceEditor> {
               const SizedBox(height: 8),
               Text(_error!, style: type.body(14, color: type.wine)),
             ],
-            CenterAction(editing ? 'save the hive >' : 'save this hive >', onTap: _save),
+            CenterAction(editing ? 'save the signature >' : 'save this signature >', onTap: _save),
             if (editing)
               Center(
                 child: TextButton(
                   onPressed: () async {
                     final ok = await confirmHall(
                       context,
-                      title: 'Remove this hive',
-                      message: 'This hive leaves the yard, this week’s walk, and the watch list.',
+                      title: 'Remove this signature',
+                      message: 'This signature leaves the job, this week’s bench, and the sewing order.',
                       confirm: 'Remove',
                     );
                     if (!ok || !context.mounted) return;
@@ -191,7 +191,7 @@ class _PieceEditorState extends ConsumerState<PieceEditor> {
                     Navigator.pop(context);
                   },
                   child: Text(
-                    'remove this hive',
+                    'remove this signature',
                     style: type.body(15, color: type.muted),
                   ),
                 ),

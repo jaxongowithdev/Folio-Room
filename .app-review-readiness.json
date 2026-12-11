@@ -12,10 +12,10 @@
     "iap_reachable_by_reviewer": "n/a"
   },
   "notes": {
-    "demo_account": "The app has no account, login, or server. Review uses the local walk described in the review notes.",
-    "live_backend": "The app stores the yard log on the device with shared preferences and never contacts a backend.",
-    "review_notes": "Notes name Start the walk, adding a yard, logging a hive, and opening Walk. There is no login and no purchase.",
-    "screenshots_match_build": "Screenshots and the preview video in srcs were captured from this build with the yard in use, not a splash or login screen.",
+    "demo_account": "The app has no account, login, or server. Review uses the local bindery described in the review notes.",
+    "live_backend": "The app stores the bindery log on the device with shared preferences and never contacts a backend.",
+    "review_notes": "Notes name Open a job, adding a job, logging a signature, and opening Sew. There is no login and no purchase.",
+    "screenshots_match_build": "Screenshots and the preview video in srcs were captured from this build with a job in use, not a splash or login screen.",
     "account_deletion_device_test": "There is no account to delete. Export and restore replace the local JSON log only.",
     "privacy_labels_match_runtime": "Runtime collects nothing. No analytics, ads, or network SDK. Declare Data Not Collected. UserDefaults and file timestamps stay on device.",
     "iap_reachable_by_reviewer": "The build has no in-app purchase, subscription, or external payment."

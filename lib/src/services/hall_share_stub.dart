@@ -1,5 +1,5 @@
 import 'package:share_plus/share_plus.dart';
 
 Future<void> shareHallJson(String json) {
-  return Share.share(json, subject: 'Linden Yard');
+  return Share.share(json, subject: 'Folio Room');
 }

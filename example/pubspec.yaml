@@ -1,5 +1,5 @@
 name: DoseTrack_example
-description: "Linden Yard — a private offline apiary inspection log."
+description: "Folio Room — a private offline bindery log."
 publish_to: 'none'
 version: 1.0.0+1
 environment:

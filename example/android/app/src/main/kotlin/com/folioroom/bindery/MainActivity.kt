@@ -1,4 +1,4 @@
-package com.lindenyard.apiary
+package com.folioroom.bindery
 
 import io.flutter.embedding.android.FlutterActivity
 

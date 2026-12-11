@@ -1,32 +1,31 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../models/hall_data.dart';
 
 class HallPalette {
-  static const straw = Color(0xFFF3EBD6);
-  static const ink = Color(0xFF1C2618);
-  static const muted = Color(0xFF5C6754);
-  static const line = Color(0xFFD5C9A8);
-  static const honey = Color(0xFFC47A24);
-  static const leaf = Color(0xFF2F6B45);
-  static const cream = Color(0xFFFFF8EA);
-  static const mist = Color(0xFF8A927C);
+  static const bone = Color(0xFFF3EEE4);
+  static const ink = Color(0xFF1C1915);
+  static const muted = Color(0xFF6E675C);
+  static const line = Color(0xFFDDD4C4);
+  static const brass = Color(0xFF8C6239);
+  static const cream = Color(0xFFFBF7F0);
 
-  static const night = Color(0xFF121610);
-  static const nightInk = Color(0xFFF3EBD6);
-  static const nightMuted = Color(0xFFC9C2A4);
-  static const nightLine = Color(0xFF2C3628);
-  static const nightHoney = Color(0xFFE0A45A);
+  static const night = Color(0xFF141311);
+  static const nightInk = Color(0xFFF3EEE4);
+  static const nightMuted = Color(0xFFC4BBA8);
+  static const nightLine = Color(0xFF2E2A24);
+  static const nightBrass = Color(0xFFD4A574);
 
-  static const ivory = straw;
-  static const wine = honey;
-  static const gold = leaf;
+  static const straw = bone;
+  static const ivory = bone;
+  static const wine = brass;
+  static const gold = brass;
+  static const leaf = ink;
   static const stage = night;
-  static const blush = Color(0xFFE7D7B0);
-  static const key = straw;
+  static const blush = Color(0xFFE4D8C8);
+  static const mist = Color(0xFF8A8174);
+  static const key = bone;
 }
 
 class HallType {
@@ -38,29 +37,32 @@ class HallType {
     return HallType(Theme.of(context).brightness == Brightness.dark);
   }
 
-  Color get paper => dark ? HallPalette.night : HallPalette.straw;
+  Color get paper => dark ? HallPalette.night : HallPalette.bone;
   Color get ink => dark ? HallPalette.nightInk : HallPalette.ink;
   Color get muted => dark ? HallPalette.nightMuted : HallPalette.muted;
   Color get line => dark ? HallPalette.nightLine : HallPalette.line;
-  Color get wine => dark ? HallPalette.nightHoney : HallPalette.honey;
-  Color get card => dark ? const Color(0xFF1C2418) : HallPalette.cream;
+  Color get wine => dark ? HallPalette.nightBrass : HallPalette.brass;
+  Color get card => dark ? const Color(0xFF211E1A) : HallPalette.cream;
 
-  TextStyle display(double size, {Color? color, FontWeight weight = FontWeight.w700}) {
+  TextStyle display(double size, {Color? color, FontWeight weight = FontWeight.w600}) {
     return TextStyle(
+      fontFamily: 'CormorantGaramond',
       fontSize: size,
       fontWeight: weight,
-      letterSpacing: -0.3,
+      letterSpacing: -0.4,
       color: color ?? ink,
-      height: 1.05,
+      height: 0.95,
     );
   }
 
-  TextStyle italic(double size, {Color? color, FontWeight weight = FontWeight.w600}) {
+  TextStyle italic(double size, {Color? color, FontWeight weight = FontWeight.w500}) {
     return TextStyle(
+      fontFamily: 'CormorantGaramond',
+      fontStyle: FontStyle.italic,
       fontSize: size,
       fontWeight: weight,
       color: color ?? ink,
-      height: 1.25,
+      height: 1.15,
     );
   }
 
@@ -77,8 +79,8 @@ class HallType {
     return TextStyle(
       fontSize: 11,
       fontWeight: FontWeight.w700,
-      letterSpacing: 1.3,
-      color: HallPalette.leaf,
+      letterSpacing: 1.6,
+      color: wine,
       height: 1.2,
     );
   }
@@ -87,7 +89,6 @@ class HallType {
     return TextStyle(
       fontSize: 16,
       fontWeight: FontWeight.w700,
-      letterSpacing: 0.2,
       color: wine,
     );
   }
@@ -102,31 +103,15 @@ class StaffPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     canvas.drawRect(Offset.zero & size, Paint()..color = type.paper);
     final paint = Paint()
-      ..color = type.line.withValues(alpha: 0.85)
-      ..style = PaintingStyle.stroke
+      ..color = type.line
       ..strokeWidth = 1;
-    const radius = 16.0;
-    const dx = radius * 1.8;
-    const dy = radius * 1.55;
-    for (var row = 0; row < size.height / dy + 2; row++) {
-      for (var col = 0; col < size.width / dx + 2; col++) {
-        final ox = col * dx + (row.isOdd ? dx / 2 : 8);
-        final oy = row * dy + 10;
-        final path = Path();
-        for (var i = 0; i < 6; i++) {
-          final angle = (math.pi / 3) * i - math.pi / 6;
-          final x = ox + radius * math.cos(angle);
-          final y = oy + radius * math.sin(angle);
-          if (i == 0) {
-            path.moveTo(x, y);
-          } else {
-            path.lineTo(x, y);
-          }
-        }
-        path.close();
-        canvas.drawPath(path, paint);
-      }
+    for (var y = 22.0; y < size.height; y += 28) {
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), paint);
     }
+    final margin = Paint()
+      ..color = type.wine.withValues(alpha: 0.35)
+      ..strokeWidth = 1;
+    canvas.drawLine(const Offset(18, 0), Offset(18, size.height), margin);
   }
 
   @override
@@ -169,76 +154,84 @@ class StaffScaffold extends StatelessWidget {
 class BenchHeader extends StatelessWidget {
   const BenchHeader({
     super.key,
-    required this.index,
-    required this.onSelect,
     required this.onSearch,
-    required this.onBench,
+    required this.onRoom,
   });
 
-  final int index;
-  final ValueChanged<int> onSelect;
   final VoidCallback onSearch;
-  final VoidCallback onBench;
-
-  static const labels = ['YARD', 'BOXES', 'WATCH', 'WALK'];
+  final VoidCallback onRoom;
 
   @override
   Widget build(BuildContext context) {
     final type = HallType.of(context);
     final top = MediaQuery.paddingOf(context).top;
     return Padding(
-      padding: EdgeInsets.fromLTRB(18, top + 6, 6, 8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      padding: EdgeInsets.fromLTRB(22, top + 4, 8, 0),
+      child: Row(
         children: [
-          Row(
-            children: [
-              Expanded(child: Text('Linden Yard', style: type.display(28))),
-              IconButton(
-                tooltip: 'Search',
-                onPressed: onSearch,
-                icon: Icon(Icons.search, color: type.ink),
-              ),
-              TextButton(
-                onPressed: onBench,
-                child: Text(
-                  'BENCH',
-                  style: type.body(13, color: type.wine, weight: FontWeight.w800),
-                ),
-              ),
-            ],
+          Expanded(child: Text('Folio Room', style: type.italic(32))),
+          IconButton(
+            tooltip: 'Search',
+            onPressed: onSearch,
+            icon: Icon(Icons.search, color: type.ink),
           ),
-          const SizedBox(height: 2),
-          Row(
+          TextButton(
+            onPressed: onRoom,
+            child: Text(
+              'ROOM',
+              style: type.body(12, color: type.wine, weight: FontWeight.w800),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class FolioBar extends StatelessWidget {
+  const FolioBar({super.key, required this.index, required this.onSelect});
+
+  final int index;
+  final ValueChanged<int> onSelect;
+
+  static const labels = ['JOBS', 'QUIRES', 'NEXT', 'SEW'];
+
+  @override
+  Widget build(BuildContext context) {
+    final type = HallType.of(context);
+    final bottom = MediaQuery.paddingOf(context).bottom;
+    return ColoredBox(
+      color: type.paper,
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(8, 0, 8, 6 + bottom),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            border: Border(top: BorderSide(color: type.line)),
+          ),
+          child: Row(
             children: [
               for (var i = 0; i < labels.length; i++)
                 Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 3),
-                    child: Material(
-                      color: i == index ? type.wine : type.card,
-                      borderRadius: BorderRadius.circular(22),
-                      child: InkWell(
-                        borderRadius: BorderRadius.circular(22),
-                        onTap: () => onSelect(i),
-                        child: Container(
-                          height: 44,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(22),
-                            border: Border.all(color: i == index ? type.wine : type.line),
+                  child: InkWell(
+                    onTap: () => onSelect(i),
+                    child: Container(
+                      height: 52,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        border: Border(
+                          top: BorderSide(
+                            color: i == index ? type.wine : Colors.transparent,
+                            width: 2,
                           ),
-                          child: Text(
-                            labels[i],
-                            style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: 0.5,
-                              color: i == index
-                                  ? (type.dark ? HallPalette.night : HallPalette.ink)
-                                  : type.ink,
-                            ),
-                          ),
+                        ),
+                      ),
+                      child: Text(
+                        labels[i],
+                        style: TextStyle(
+                          fontSize: 12,
+                          letterSpacing: 1.1,
+                          fontWeight: FontWeight.w800,
+                          color: i == index ? type.wine : type.muted,
                         ),
                       ),
                     ),
@@ -246,7 +239,7 @@ class BenchHeader extends StatelessWidget {
                 ),
             ],
           ),
-        ],
+        ),
       ),
     );
   }
@@ -260,45 +253,37 @@ class HallClef extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CustomPaint(
-      size: Size(height, height),
-      painter: const _HivePainter(),
+      size: Size(height * 0.78, height),
+      painter: const _QuirePainter(),
     );
   }
 }
 
-class _HivePainter extends CustomPainter {
-  const _HivePainter();
-
-  Path _hex(Size size, double inset) {
-    final path = Path();
-    final cx = size.width / 2;
-    final cy = size.height / 2;
-    final radius = (math.min(size.width, size.height) / 2) - inset;
-    for (var i = 0; i < 6; i++) {
-      final angle = (math.pi / 3) * i - math.pi / 2;
-      final x = cx + radius * math.cos(angle);
-      final y = cy + radius * math.sin(angle);
-      if (i == 0) {
-        path.moveTo(x, y);
-      } else {
-        path.lineTo(x, y);
-      }
-    }
-    path.close();
-    return path;
-  }
+class _QuirePainter extends CustomPainter {
+  const _QuirePainter();
 
   @override
   void paint(Canvas canvas, Size size) {
-    final fill = Paint()..color = HallPalette.cream;
-    final stroke = Paint()
-      ..color = HallPalette.honey
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = size.width * 0.045
-      ..strokeJoin = StrokeJoin.round;
-    canvas.drawPath(_hex(size, size.width * 0.04), fill);
-    canvas.drawPath(_hex(size, size.width * 0.04), stroke);
-    canvas.drawPath(_hex(size, size.width * 0.22), stroke..strokeWidth = size.width * 0.03);
+    final sheet = RRect.fromRectAndRadius(
+      Rect.fromLTWH(size.width * 0.08, size.height * 0.06, size.width * 0.84, size.height * 0.88),
+      const Radius.circular(2),
+    );
+    canvas.drawRRect(sheet, Paint()..color = HallPalette.cream);
+    canvas.drawRRect(
+      sheet,
+      Paint()
+        ..color = HallPalette.ink
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.4,
+    );
+    final fold = Paint()
+      ..color = HallPalette.brass
+      ..strokeWidth = 1.2;
+    canvas.drawLine(
+      Offset(size.width * 0.5, size.height * 0.1),
+      Offset(size.width * 0.5, size.height * 0.9),
+      fold,
+    );
   }
 
   @override
@@ -337,7 +322,7 @@ class ScriptLink extends StatelessWidget {
           minimumSize: const Size(44, 44),
           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         ),
-        child: Text(text, style: type.body(18, color: HallPalette.leaf, weight: FontWeight.w700)),
+        child: Text(text, style: type.italic(22, color: type.wine)),
       ),
     );
   }
@@ -356,13 +341,13 @@ class CenterAction extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 10),
       child: FilledButton(
         style: FilledButton.styleFrom(
-          backgroundColor: type.wine,
-          foregroundColor: type.dark ? HallPalette.night : HallPalette.ink,
+          backgroundColor: type.ink,
+          foregroundColor: type.paper,
           minimumSize: const Size.fromHeight(52),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
         ),
         onPressed: onTap,
-        child: Text(text, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+        child: Text(text, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
       ),
     );
   }
@@ -377,11 +362,10 @@ class MarkDot extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 18,
-      height: 18,
+      width: 16,
+      height: 16,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(5),
-        border: Border.all(color: color, width: 1.6),
+        border: Border.all(color: color, width: 1.4),
         color: selected ? color : Colors.transparent,
       ),
     );
@@ -407,7 +391,6 @@ class ChoiceRow extends StatelessWidget {
     final type = HallType.of(context);
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 12),
         child: Row(
@@ -454,54 +437,34 @@ class PieceTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final type = HallType.of(context);
     return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.only(bottom: 8),
       child: Material(
         color: type.card,
-        borderRadius: BorderRadius.circular(16),
         child: InkWell(
-          borderRadius: BorderRadius.circular(16),
           onTap: onTap,
           child: Container(
             padding: const EdgeInsets.fromLTRB(12, 12, 14, 12),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: type.line),
+              border: Border(
+                left: BorderSide(color: type.wine, width: 3),
+                bottom: BorderSide(color: type.line),
+              ),
             ),
             child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 if (leading != null) ...[
-                  Container(
-                    width: 32,
-                    height: 32,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: type.wine.withValues(alpha: 0.18),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Text(leading!, style: type.body(13, color: type.wine, weight: FontWeight.w800)),
+                  SizedBox(
+                    width: 28,
+                    child: Text(leading!, style: type.display(22, color: type.wine)),
                   ),
-                  const SizedBox(width: 10),
-                ] else
-                  Container(
-                    width: 4,
-                    height: 36,
-                    margin: const EdgeInsets.only(right: 12),
-                    decoration: BoxDecoration(
-                      color: piece.starred ? HallPalette.leaf : type.wine,
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                  ),
+                ],
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(piece.title, style: type.display(18)),
+                      Text(piece.title, style: type.display(24)),
                       if (caption.isNotEmpty)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 2),
-                          child: Text(caption, style: type.body(13, color: type.muted)),
-                        ),
+                        Text(caption, style: type.body(13, color: type.muted)),
                     ],
                   ),
                 ),
@@ -533,8 +496,8 @@ class EmptyStand extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const HallClef(height: 84),
-          const SizedBox(height: 18),
-          Text(title, textAlign: TextAlign.center, style: type.display(28)),
+          const SizedBox(height: 16),
+          Text(title, textAlign: TextAlign.center, style: type.italic(32)),
           const SizedBox(height: 8),
           Text(
             message,
@@ -564,28 +527,20 @@ class HallField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final type = HallType.of(context);
-    final border = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(14),
-      borderSide: BorderSide(color: type.line),
-    );
     return TextField(
       controller: controller,
       minLines: minLines,
       maxLines: maxLines,
-      style: type.body(17),
+      style: type.display(28),
       cursorColor: type.wine,
       decoration: InputDecoration(
         hintText: hint,
-        filled: true,
-        fillColor: type.card,
-        hintStyle: type.body(16, color: type.muted),
-        border: border,
-        enabledBorder: border,
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: BorderSide(color: type.wine, width: 1.6),
-        ),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+        hintStyle: type.italic(26, color: type.muted),
+        border: UnderlineInputBorder(borderSide: BorderSide(color: type.line)),
+        enabledBorder: UnderlineInputBorder(borderSide: BorderSide(color: type.line)),
+        focusedBorder: UnderlineInputBorder(borderSide: BorderSide(color: type.wine, width: 1.4)),
+        isDense: true,
+        contentPadding: const EdgeInsets.symmetric(vertical: 10),
       ),
     );
   }
@@ -603,7 +558,7 @@ Future<bool> confirmHall(
     builder: (context) {
       return AlertDialog(
         backgroundColor: type.card,
-        title: Text(title, style: type.display(24)),
+        title: Text(title, style: type.display(28)),
         content: Text(message, style: type.body(16)),
         actions: [
           TextButton(

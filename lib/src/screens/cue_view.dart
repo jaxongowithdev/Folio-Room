@@ -20,13 +20,13 @@ class CueView extends ConsumerWidget {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(22, 8, 22, 0),
-          child: Text('Walk order', style: type.display(32)),
+          child: Text('Sewing order', style: type.display(36)),
         ),
         Expanded(
           child: cue.isEmpty
               ? const EmptyStand(
-                  title: 'The walk is clear',
-                  message: 'Add a hive to the walk so the lids come off in order.',
+                  title: 'The frame is clear',
+                  message: 'Put a signature on the frame so the sewing stays in order.',
                 )
               : ReorderableListView.builder(
                   padding: const EdgeInsets.fromLTRB(22, 12, 8, 24),
@@ -39,7 +39,7 @@ class CueView extends ConsumerWidget {
                   },
                   header: Padding(
                     padding: const EdgeInsets.only(bottom: 8, right: 14),
-                    child: Text('Drag a hive to change the order.', style: type.body(16)),
+                    child: Text('Drag a signature to change the sewing order.', style: type.body(16)),
                   ),
                   itemBuilder: (context, index) {
                     final piece = cue[index];

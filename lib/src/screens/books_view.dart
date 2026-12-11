@@ -24,13 +24,13 @@ class BooksView extends ConsumerWidget {
           padding: const EdgeInsets.fromLTRB(22, 8, 8, 0),
           child: Row(
             children: [
-              Expanded(child: Text('Yards', style: type.display(32))),
+              Expanded(child: Text('Quires', style: type.display(36))),
               PopupMenuButton<BookKind?>(
                 icon: Icon(Icons.more_horiz, color: type.ink),
                 color: type.paper,
                 onSelected: (kind) => ref.read(bookFilterProvider.notifier).state = kind,
                 itemBuilder: (context) => [
-                  _filterItem(context, null, 'All yards', filter),
+                  _filterItem(context, null, 'All jobs', filter),
                   for (final kind in BookKind.values)
                     _filterItem(context, kind, kind.label, filter),
                 ],
@@ -42,11 +42,11 @@ class BooksView extends ConsumerWidget {
           child: books.isEmpty
               ? EmptyStand(
                   title: data == null || data.books.isEmpty
-                      ? 'No yards yet'
-                      : 'Nothing in this style',
+                      ? 'No jobs yet'
+                      : 'Nothing in this binding',
                   message: data == null || data.books.isEmpty
-                      ? 'Start a Langstroth yard, a top-bar yard, or a Warre yard.'
-                      : 'The other hive styles may still be on the bench.',
+                      ? 'Start a case binding, a coptic binding, or a pamphlet.'
+                      : 'The other bindings may still be on the shelf.',
                 )
               : ListView(
                   padding: const EdgeInsets.fromLTRB(22, 12, 22, 24),
@@ -94,7 +94,7 @@ class _StagedBook extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final type = HallType.of(context);
-    final pieces = count == 1 ? '1 hive in the yard' : '$count hives in the yard';
+    final pieces = count == 1 ? '1 signature in the job' : '$count signatures in the job';
     return InkWell(
       onTap: onTap,
       child: Padding(
@@ -119,7 +119,7 @@ class BooksFab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FloatingActionButton(
-      backgroundColor: HallPalette.leaf,
+      backgroundColor: HallPalette.ink,
       foregroundColor: Colors.white,
       elevation: 0,
       highlightElevation: 0,

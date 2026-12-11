@@ -18,18 +18,20 @@ class HallShell extends ConsumerWidget {
     final index = ref.watch(hallTabProvider);
     return StaffScaffold(
       floating: index == 1 ? const BooksFab() : null,
+      bottom: FolioBar(
+        index: index,
+        onSelect: (next) => ref.read(hallTabProvider.notifier).state = next,
+      ),
       body: Column(
         children: [
           BenchHeader(
-            index: index,
-            onSelect: (next) => ref.read(hallTabProvider.notifier).state = next,
             onSearch: () {
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => const SearchView()),
               );
             },
-            onBench: () {
+            onRoom: () {
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => const FoyerView()),

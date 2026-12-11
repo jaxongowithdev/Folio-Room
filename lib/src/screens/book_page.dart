@@ -39,7 +39,7 @@ class _BookEditorState extends ConsumerState<BookEditor> {
   void _save() {
     final title = _title.text.trim();
     if (title.isEmpty) {
-      setState(() => _error = 'Name the yard.');
+      setState(() => _error = 'Name the job.');
       return;
     }
     final existing = widget.book;
@@ -76,19 +76,19 @@ class _BookEditorState extends ConsumerState<BookEditor> {
                 icon: Icon(Icons.arrow_back, color: type.ink),
               ),
             ),
-            Text(editing ? 'Revise the yard' : 'A new yard', style: type.display(34)),
+            Text(editing ? 'Revise the job' : 'A new job', style: type.display(40)),
             const SizedBox(height: 8),
             Text(
               editing
-                  ? 'The hives stay in this yard.'
-                  : 'Langstroth, top-bar, or Warre.',
+                  ? 'The signatures stay in this job.'
+                  : 'Case, coptic, or pamphlet.',
               style: type.body(16, color: type.muted),
             ),
-            const SectionLabel('YARD'),
-            HallField(controller: _title, hint: 'Name the yard'),
+            const SectionLabel('JOB'),
+            HallField(controller: _title, hint: 'Name the job'),
             if (_error != null)
               Text(_error!, style: type.body(14, color: type.wine)),
-            const SectionLabel('HIVE STYLE'),
+            const SectionLabel('BINDING'),
             for (final kind in BookKind.values)
               ChoiceRow(
                 label: kind.label,
@@ -98,12 +98,12 @@ class _BookEditorState extends ConsumerState<BookEditor> {
             const SectionLabel('A NOTE'),
             HallField(
               controller: _note,
-              hint: 'Where the yard sits, and how you reach it',
+              hint: 'Cloth, boards, or who the book is for',
               minLines: 2,
               maxLines: 4,
             ),
             const SizedBox(height: 12),
-            CenterAction(editing ? 'save the yard >' : 'save this yard >', onTap: _save),
+            CenterAction(editing ? 'save the job >' : 'save this job >', onTap: _save),
           ],
         ),
       ),
@@ -123,7 +123,7 @@ class BookDetail extends ConsumerWidget {
     final book = data?.bookById(bookId);
     if (data == null || book == null) {
       return StaffScaffold(
-        body: Center(child: Text('This yard has left the bench.', style: type.body(16))),
+        body: Center(child: Text('This job has left the shelf.', style: type.body(16))),
       );
     }
     final pieces = data.piecesIn(book.id);
@@ -146,9 +146,9 @@ class BookDetail extends ConsumerWidget {
               const SizedBox(height: 8),
               Text(book.note, style: type.italic(20, color: type.muted)),
             ],
-            const SectionLabel('THE HIVES'),
+            const SectionLabel('THE SIGNATURES'),
             if (pieces.isEmpty)
-              Text('No hives in this yard.', style: type.body(16))
+              Text('No signatures in this job.', style: type.body(16))
             else
               for (final piece in pieces)
                 PieceTile(
@@ -162,7 +162,7 @@ class BookDetail extends ConsumerWidget {
                   },
                 ),
             CenterAction(
-              'log a hive >',
+              'log a signature >',
               onTap: () {
                 Navigator.push(
                   context,
@@ -171,7 +171,7 @@ class BookDetail extends ConsumerWidget {
               },
             ),
             CenterAction(
-              'revise the yard >',
+              'revise the job >',
               onTap: () {
                 Navigator.push(
                   context,
@@ -184,8 +184,8 @@ class BookDetail extends ConsumerWidget {
                 onPressed: () async {
                   final ok = await confirmHall(
                     context,
-                    title: 'Remove the yard',
-                    message: '“${book.title}” leaves, and the hives in it leave too.',
+                    title: 'Remove the job',
+                    message: '“${book.title}” leaves, and the signatures in it leave too.',
                     confirm: 'Remove',
                   );
                   if (!ok || !context.mounted) return;
@@ -193,7 +193,7 @@ class BookDetail extends ConsumerWidget {
                   Navigator.pop(context);
                 },
                 child: Text(
-                  'remove this yard',
+                  'remove this job',
                   style: type.body(15, color: type.muted),
                 ),
               ),

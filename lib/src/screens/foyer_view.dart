@@ -9,7 +9,7 @@ import '../services/hall_share.dart';
 import '../state/hall_controller.dart';
 import '../widgets/hall_theme.dart';
 
-const privacyPolicy = 'https://freeprivacyone.netdummy.org/LINDENYARD_privacy.html';
+const privacyPolicy = 'https://freeprivacyone.netdummy.org/FOLIOROOM_privacy.html';
 
 class FoyerView extends ConsumerWidget {
   const FoyerView({super.key});
@@ -32,36 +32,36 @@ class FoyerView extends ConsumerWidget {
                 icon: Icon(Icons.arrow_back, color: type.ink),
               ),
             ),
-            Text('Bench', style: type.display(34)),
+            Text('Room', style: type.display(40)),
             const SizedBox(height: 8),
             Text(
-              'Linden Yard stays on this phone. The yard log is never uploaded.',
+              'Folio Room stays on this phone. The bindery log is never uploaded.',
               style: type.body(16),
             ),
             const SectionLabel('LIGHT'),
             ChoiceRow(
-              label: 'Straw paper',
-              selected: light == 'straw',
-              onTap: () => ref.read(hallProvider.notifier).setLight('straw'),
+              label: 'Bone paper',
+              selected: light == 'bone',
+              onTap: () => ref.read(hallProvider.notifier).setLight('bone'),
             ),
             ChoiceRow(
-              label: 'Dusk',
-              selected: light == 'dusk',
-              onTap: () => ref.read(hallProvider.notifier).setLight('dusk'),
+              label: 'Night ink',
+              selected: light == 'ink',
+              onTap: () => ref.read(hallProvider.notifier).setLight('ink'),
             ),
             ChoiceRow(
               label: 'Match the phone',
               selected: light == 'phone',
               onTap: () => ref.read(hallProvider.notifier).setLight('phone'),
             ),
-            const SectionLabel('YARD FILE'),
+            const SectionLabel('JOB FILE'),
             _CatalogRow(
-              label: 'Export yard',
+              label: 'Export jobs',
               trailing: 'JSON',
               onTap: () => _export(context, ref),
             ),
             _CatalogRow(
-              label: 'Restore yard',
+              label: 'Restore jobs',
               trailing: 'FILE',
               onTap: () => _restore(context, ref),
             ),
@@ -72,7 +72,7 @@ class FoyerView extends ConsumerWidget {
               onTap: () => _openPrivacy(context),
             ),
             const SizedBox(height: 8),
-            Text('Version 1.0.0  ·  Offline apiary log', style: type.body(16)),
+            Text('Version 1.0.0  ·  Offline bindery log', style: type.body(16)),
             const SizedBox(height: 6),
             Text('No account. No tracking. Local only.', style: type.body(16)),
           ],
@@ -97,7 +97,7 @@ class FoyerView extends ConsumerWidget {
       await shareHallJson(json);
     } catch (_) {
       if (!context.mounted) return;
-      _note(context, 'Could not export the yard.');
+      _note(context, 'Could not export the jobs.');
     }
   }
 
@@ -112,19 +112,19 @@ class FoyerView extends ConsumerWidget {
       if (bytes == null || !context.mounted) return;
       final ok = await confirmHall(
         context,
-        title: 'Restore the yard',
-        message: 'This replaces every yard and hive on this phone.',
+        title: 'Restore the jobs',
+        message: 'This replaces every job and signature on this phone.',
         confirm: 'Restore',
       );
       if (!ok || !context.mounted) return;
       ref.read(hallProvider.notifier).restoreCatalog(utf8.decode(bytes));
-      _note(context, 'The yard is restored.');
+      _note(context, 'The bindery is restored.');
     } on FormatException {
       if (!context.mounted) return;
-      _note(context, 'That file is not a Linden Yard log.');
+      _note(context, 'That file is not a Folio Room log.');
     } catch (_) {
       if (!context.mounted) return;
-      _note(context, 'Could not restore the yard.');
+      _note(context, 'Could not restore the jobs.');
     }
   }
 

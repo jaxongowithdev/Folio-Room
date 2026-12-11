@@ -12,7 +12,7 @@ class UserScreen extends ConsumerWidget {
   ThemeData _theme(HallType type) {
     return ThemeData(
       useMaterial3: true,
-      fontFamily: 'Roboto',
+      fontFamily: 'CormorantGaramond',
       brightness: type.dark ? Brightness.dark : Brightness.light,
       scaffoldBackgroundColor: type.paper,
       colorScheme: ColorScheme(
@@ -35,19 +35,19 @@ class UserScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final data = ref.watch(hallProvider);
     final mode = switch (data?.light ?? 'phone') {
-      'straw' => ThemeMode.light,
-      'dusk' => ThemeMode.dark,
+      'bone' => ThemeMode.light,
+      'ink' => ThemeMode.dark,
       _ => ThemeMode.system,
     };
 
     return MaterialApp(
-      title: 'Linden Yard',
+      title: 'Folio Room',
       debugShowCheckedModeBanner: false,
       theme: _theme(const HallType(false)),
       darkTheme: _theme(const HallType(true)),
       themeMode: mode,
       home: data == null
-          ? const ColoredBox(color: HallPalette.straw)
+          ? const ColoredBox(color: HallPalette.bone)
           : AnimatedSwitcher(
               duration: const Duration(milliseconds: 360),
               child: data.overtureSeen

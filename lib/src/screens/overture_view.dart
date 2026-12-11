@@ -21,9 +21,8 @@ class OvertureView extends ConsumerWidget {
             Positioned.fill(child: CustomPaint(painter: StaffPainter(type))),
             SafeArea(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+                padding: const EdgeInsets.fromLTRB(28, 8, 28, 28),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Align(
                       alignment: Alignment.centerRight,
@@ -35,31 +34,32 @@ class OvertureView extends ConsumerWidget {
                         ),
                       ),
                     ),
-                    const Spacer(flex: 2),
-                    const HallClef(height: 88),
-                    const SizedBox(height: 20),
-                    Text('A YARD BOOK', style: type.kicker()),
-                    const SizedBox(height: 8),
-                    Text('Linden Yard', style: type.display(44, color: type.ink)),
-                    const SizedBox(height: 14),
-                    Text(
-                      'One card per hive. See which box is queenright before the first lid comes off.',
-                      style: type.body(17, color: type.ink),
-                    ),
                     const Spacer(flex: 3),
+                    const HallClef(height: 96),
+                    const SizedBox(height: 22),
+                    Text('A BINDERY', style: type.kicker()),
+                    const SizedBox(height: 10),
+                    Text('Folio Room', textAlign: TextAlign.center, style: type.italic(58)),
+                    const SizedBox(height: 16),
+                    Text(
+                      'One card per signature. Know which gathering is sewn before the boards go on.',
+                      textAlign: TextAlign.center,
+                      style: type.body(17),
+                    ),
+                    const Spacer(flex: 4),
                     SizedBox(
                       width: double.infinity,
                       child: FilledButton(
                         style: FilledButton.styleFrom(
-                          backgroundColor: HallPalette.leaf,
-                          foregroundColor: Colors.white,
+                          backgroundColor: type.ink,
+                          foregroundColor: type.paper,
                           padding: const EdgeInsets.symmetric(vertical: 16),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+                          shape: const RoundedRectangleBorder(),
                         ),
                         onPressed: () => ref.read(hallProvider.notifier).finishOverture(),
                         child: const Text(
-                          'Start the walk',
-                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+                          'Open a job',
+                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                         ),
                       ),
                     ),

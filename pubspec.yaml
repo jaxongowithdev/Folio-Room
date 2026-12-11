@@ -1,5 +1,5 @@
 name: user_screen
-description: "Linden Yard — a private yard log for hives, queens, and the next inspection walk."
+description: "Folio Room — a private bindery log for jobs, signatures, and the sewing order."
 version: 1.0.0+1
 
 environment:

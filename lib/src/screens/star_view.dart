@@ -20,18 +20,18 @@ class StarView extends ConsumerWidget {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(22, 8, 22, 0),
-          child: Text('On watch', style: type.display(32)),
+          child: Text('Finish next', style: type.display(36)),
         ),
         Expanded(
           child: starred.isEmpty
               ? const EmptyStand(
-                  title: 'Nothing on watch',
-                  message: 'Flag a hive that needs a closer look before the next walk.',
+                  title: 'Nothing waiting',
+                  message: 'Mark a signature to finish before the boards go on.',
                 )
               : ListView(
                   padding: const EdgeInsets.fromLTRB(22, 12, 22, 24),
                   children: [
-                    Text('Look again before the lid comes off.', style: type.body(16)),
+                    Text('These signatures are still open on the bench.', style: type.body(16)),
                     const SizedBox(height: 10),
                     for (final piece in starred)
                       PieceTile(
